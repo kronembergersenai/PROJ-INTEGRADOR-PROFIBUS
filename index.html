@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projeto PROFIBUS-DP | Dashboard</title>
+  <style>
+    :root{
+      --bg:#0d1117; --panel:#161b22; --card:#0f1721;
+      --text:#c9d1d9; --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; --bad:#f85149;
+      --border:#30363d; --chip:#21262d;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:system-ui,Segoe UI,Roboto,Ubuntu,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5}
+    a{color:var(--accent); text-decoration:none}
+    header{
+      position:sticky; top:0; z-index:10; background:var(--panel);
+      border-bottom:1px solid var(--border)
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:20px; padding:12px 16px
+    }
+    .brand{font-weight:700; letter-spacing:.2px}
+    .menu{margin-left:auto; display:flex; gap:16px; flex-wrap:wrap}
+    .menu a{padding:8px 10px; border-radius:6px}
+    .menu a:hover{background:var(--chip)}
+    main{max-width:1100px; margin:18px auto; padding:0 16px}
+    .hero{
+      background:linear-gradient(180deg,rgba(88,166,255,.1),transparent);
+      border:1px solid var(--border); border-radius:10px; padding:18px
+    }
+    .grid{display:grid; gap:16px; margin-top:16px}
+    @media(min-width:760px){ .grid{grid-template-columns:repeat(12,1fr)} }
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; min-height:120px
+    }
+    .card h3{margin:0 0 6px 0; font-size:1.05rem}
+    .card p{margin:6px 0 0 0; color:var(--muted)}
+    .tag{display:inline-block; padding:4px 8px; border:1px solid var(--border); border-radius:999px; background:var(--chip); color:var(--text); font-size:.8rem; margin-right:6px}
+    .list{margin:8px 0 0 0; padding-left:18px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background:#0b1220; border:1px solid var(--border); padding:2px 6px; border-radius:6px}
+    footer{color:var(--muted); font-size:.85rem; padding:20px 0 40px 0}
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:var(--chip)}
+    .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+    .section-title{margin:24px 0 8px 0; font-size:1.2rem}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">PROFIBUS‑DP</div>
+      <div class="menu">
+        <a href="#etapas">Etapas</a>
+        <a href="#resumo">Resumo</a>
+        <a href="#materiais">Materiais</a>
+        <a href="#diagnostico">Diagnóstico</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill"><span>🎯</span><strong> Migração para PROFIBUS‑DP</strong></div>
+      <p>Dashboard didático para alunos do ensino técnico: objetivo, passos e checagens para implantar uma rede industrial PROFIBUS‑DP de forma segura e organizada.</p>
+    </section>
+
+    <h2 id="etapas" class="section-title">Etapas do Projeto</h2>
+    <div class="grid">
+      <div class="card" style="grid-column:span 6">
+        <h3>1️⃣ Inventário</h3>
+        <p>Mapear dispositivos e sinais. Reunir manuais e arquivos <span class="kbd">.GSD</span>.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>2️⃣ Arquitetura</h3>
+        <p>Escolher Mestre DP e topologia RS‑485. Definir velocidade e segmentos.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>3️⃣ Meio físico</h3>
+        <p>Cabo, conectores e EMC. Terminação apenas nas extremidades.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>4️⃣ Integração</h3>
+        <p>Remotas de I/O, módulos DP em inversores, gateways quando necessário.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>5️⃣ Endereço & GSD</h3>
+        <p>Plano de endereços e importação dos GSD no software do mestre.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>6️⃣ Configuração</h3>
+        <p>Criar rede no CLP, atribuir escravos, compilar e carregar.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>7️⃣ Comissionamento</h3>
+        <p>Testes físicos (cabos/EMC) e lógicos (I/O, DP‑V1, diagnósticos).</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>8️⃣ Documentação</h3>
+        <p>Diagramas, relatórios de teste e guia de manutenção.</p>
+      </div>
+    </div>
+
+    <h2 id="resumo" class="section-title">Resumo Técnico</h2>
+    <div class="grid">
+      <div class="card" style="grid-column:span 12">
+        <span class="tag">🎯 Objetivo</span>
+        <p>Implantar rede <strong>PROFIBUS‑DP</strong> para comunicação rápida e diagnósticos, reduzindo cabeamento e paradas.</p>
+      </div>
+      <div class="card" style="grid-column:span 12">
+        <span class="tag">🔍 Problema</span>
+        <p>Processo expandindo sem rede, pouca visibilidade de falhas e alta complexidade de fiação.</p>
+      </div>
+      <div class="card" style="grid-column:span 12">
+        <span class="tag">🔧 Tecnologias</span>
+        <p>RS‑485, DP‑V1, arquivos GSD, remotas de I/O, repetidores, módulos DP para inversores/atuadores.</p>
+      </div>
+      <div class="card" style="grid-column:span 12">
+        <span class="tag">🏗️ Aplicação</span>
+        <p>Indústria e Ensino Técnico; também aplicável em FabLab para demonstrações.</p>
+      </div>
+      <div class="card" style="grid-column:span 12">
+        <span class="tag">📦 Entregáveis</span>
+        <ul class="list">
+          <li>Arquitetura e lista de materiais</li>
+          <li>Plano de endereços e GSD integrados</li>
+          <li>Procedimentos de comissionamento e relatórios</li>
+          <li>Guia de manutenção preventiva</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="materiais" class="section-title">Materiais/Boas Práticas</h2>
+    <div class="grid">
+      <div class="card" style="grid-column:span 6">
+        <h3>📘 Instalação</h3>
+        <p>Cabo adequado, blindagem contínua, separação de potência e terminação correta.</p>
+      </div>
+      <div class="card" style="grid-column:span 6">
+        <h3>🧪 Testes</h3>
+        <p>Checagem elétrica, diagnóstico DP‑V1, validação I/O e reserva de barramento.</p>
+      </div>
+    </div>
+
+    <h2 id="diagnostico" class="section-title">Status Simulado</h2>
+    <div class="grid">
+      <div class="card" style="grid-column:span 4">
+        <h3>Rede</h3>
+        <p class="ok">Operando • 1.5 Mbit/s</p>
+      </div>
+      <div class="card" style="grid-column:span 4">
+        <h3>Escravos</h3>
+        <p>12 ativos • 0 falhas</p>
+      </div>
+      <div class="card" style="grid-column:span 4">
+        <h3>Alertas</h3>
+        <p class="warn">Terminador checado • OK</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>Template educacional para aulas de redes industriais (PROFIBUS‑DP).</p>
+    </footer>
+  </main>
+</body>
+</html>
